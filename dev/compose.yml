@@ -35,7 +35,7 @@ services:
   # MaxMind test databases (fictitious ranges, MIT / Apache 2.0) instead of the
   # real GeoLite2 databases: countries and operators show up for the synthetic IPs.
   geo:
-    image: alpine:3.24.4
+    image: alpine:3.25.0
     command:
       - sh
       - -c
@@ -49,7 +49,7 @@ services:
       - geo:/geo
 
   crowdsec:
-    image: crowdsecurity/crowdsec:v1.8.2
+    image: crowdsecurity/crowdsec:v1.8.3
     environment:
       - COLLECTIONS=crowdsecurity/traefik crowdsecurity/http-cve crowdsecurity/base-http-scenarios
       - BOUNCER_KEY_dashboard=dev-bouncer-key
@@ -71,7 +71,7 @@ services:
   # so the CrowdSec panel is not empty at first. Shares CrowdSec's network stack
   # to reach its local API on localhost.
   crowdsec-init:
-    image: crowdsecurity/crowdsec:v1.8.2
+    image: crowdsecurity/crowdsec:v1.8.3
     network_mode: service:crowdsec
     entrypoint:
       - sh
@@ -132,10 +132,10 @@ services:
 
   # README screenshots: `make screenshots` (writes docs/screenshots/).
   screenshots:
-    image: mcr.microsoft.com/playwright:v1.49.1-noble
+    image: mcr.microsoft.com/playwright:v1.66.0-noble
     profiles: [screenshots]
     working_dir: /work
-    command: ["sh", "-c", "npm install --no-save --no-audit --no-fund playwright@1.49.1 >/dev/null && node shoot.mjs"]
+    command: ["sh", "-c", "npm install --no-save --no-audit --no-fund playwright@1.66.0 >/dev/null && node shoot.mjs"]
     environment:
       - DASHBOARD_URL=http://traefik-dashboard:8080
       - OUT=/out

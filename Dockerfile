@@ -7,7 +7,7 @@
 # them): mount them in /geo at runtime (see README).
 
 # ── Front end ─────────────────────────────────────────────────────────────────
-FROM --platform=$BUILDPLATFORM node:26.13.1-alpine AS web
+FROM --platform=$BUILDPLATFORM node:26.15.0-alpine AS web
 WORKDIR /web
 COPY web/package.json web/package-lock.json web/.npmrc ./
 RUN npm ci
@@ -15,7 +15,7 @@ COPY web/ ./
 RUN npm run build
 
 # ── Binary ────────────────────────────────────────────────────────────────────
-FROM --platform=$BUILDPLATFORM golang:1.27.4-alpine AS build
+FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine AS build
 ARG TARGETOS
 ARG TARGETARCH
 ARG VERSION=dev
@@ -31,7 +31,7 @@ RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \
     -o /out/traefik-dashboard ./cmd/traefik-dashboard
 
 # ── Final image ───────────────────────────────────────────────────────────────
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 RUN apk add --no-cache ca-certificates && mkdir -m 0755 /geo /state && chown 1000:1000 /state
 COPY --from=build /out/traefik-dashboard /usr/local/bin/traefik-dashboard
 # Soft Go heap limit: the garbage collector works earlier, well before the
