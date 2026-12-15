@@ -9,6 +9,13 @@ on `ghcr.io/lilgallon/traefik-dashboard`.
 
 ## [Unreleased]
 
+### Changed
+
+- Image built on Alpine 3.25, Go 1.27.5 and Node.js 26.15.
+- YAML parsing moved to `go.yaml.in/yaml/v4`; front-end and Go dependencies
+  updated.
+- Dependency updates are handled by Renovate instead of Dependabot.
+
 ## [0.1.0] - 2026-11-25
 
 First public release.

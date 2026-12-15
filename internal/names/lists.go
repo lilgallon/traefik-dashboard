@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"sort"
 
-	"go.yaml.in/yaml/v3"
+	"go.yaml.in/yaml/v4"
 
 	"github.com/lilgallon/traefik-dashboard/internal/i18n"
 )

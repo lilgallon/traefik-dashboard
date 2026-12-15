@@ -1,0 +1,79 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":dependencyDashboard",
+    ":disableRateLimiting",
+    "schedule:monthly"
+  ],
+  "timezone": "Europe/Paris",
+  "labels": ["dependencies"],
+  "minimumReleaseAge": "3 days",
+  "postUpdateOptions": ["gomodTidy"],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["* 0-5 1 * *"]
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Playwright npm package installed on the fly by the screenshots service (dev/compose.yml)",
+      "managerFilePatterns": ["/^dev/compose\\.yml$/"],
+      "matchStrings": ["\\s(?<depName>playwright)@(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "datasourceTemplate": "npm"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Go modules: one monthly PR",
+      "matchManagers": ["gomod"],
+      "matchDepTypes": ["require"],
+      "groupName": "go modules"
+    },
+    {
+      "description": "Go toolchain: go directive of go.mod and golang images move together",
+      "matchDepNames": ["go", "golang"],
+      "groupName": "go toolchain"
+    },
+    {
+      "description": "Node.js: node image and CI node-version move together",
+      "matchDepNames": ["node"],
+      "groupName": "node"
+    },
+    {
+      "description": "Front-end npm dependencies: one PR for minor/patch, majors separate",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "npm (minor/patch)"
+    },
+    {
+      "description": "svelte-check supports TypeScript ^5 || ^6 || ^7.1: skip 7.0.x",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7.0.0 || >=7.1.0"
+    },
+    {
+      "description": "Playwright image and npm package must stay on the same version",
+      "matchPackageNames": ["playwright", "mcr.microsoft.com/playwright"],
+      "groupName": "playwright"
+    },
+    {
+      "description": "Base images (alpine, CrowdSec in the dev environment)",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["alpine", "crowdsecurity/crowdsec"],
+      "groupName": "docker images"
+    },
+    {
+      "description": "GitHub Actions: one PR",
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["action"],
+      "groupName": "github actions"
+    },
+    {
+      "description": "The example deployment tracks released versions, bumped as part of the release",
+      "matchFileNames": ["examples/**"],
+      "matchPackageNames": ["ghcr.io/lilgallon/traefik-dashboard"],
+      "enabled": false
+    }
+  ]
+}
